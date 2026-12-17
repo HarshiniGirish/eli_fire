@@ -41,7 +41,6 @@ import sys
 
 # Ensure repo root is on path so sibling modules resolve correctly
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-from swath_preprocessing import process_swaths
 
 
 
@@ -182,6 +181,10 @@ def main():
 
     args = parser.parse_args()
     sensors = ast.literal_eval(args.sensors)
+
+    # Imported here so submit_fire_jobs.py can reuse this module's parquet
+    # helpers without the full processing stack installed.
+    from swath_preprocessing import process_swaths
 
     # -----------------------------------------------------------------------
     # LOAD PARQUET

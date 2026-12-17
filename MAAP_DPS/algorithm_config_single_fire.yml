@@ -1,0 +1,71 @@
+algorithm_name: viirs_single_fire
+algorithm_version: main
+algorithm_description: >-
+  VIIRS swath preprocessing (Step 1) for a single fire. Queries and downloads
+  VIIRS swath data from NASA Earthdata for the fire's bounding box and date
+  window, compiles the swaths into NetCDF files, and writes them to
+  {output_dir}/{fire_name}_Gridded_VIIRS/Data/Step1_Compiled_Swaths/.
+keywords: ogc, viirs, fire
+code_repository: https://github.com/HarshiniGirish/eli_fire.git
+citation: https://github.com/eorland/VIIRS-cubed.git
+author: eorland
+contributor: eorland
+license: TBD
+release_notes: Per-fire job; submit one job per fire with MAAP_DPS/submit_fire_jobs.py.
+run_command: eli_fire/MAAP_DPS/run_single_fire.sh
+build_command: eli_fire/MAAP_DPS/build-env.sh
+ram_min: 32 # GB in the MAAP Hub registration form
+cores_min: 4
+outdir_max: 1 # GB; NetCDFs go straight to output_dir, the job keeps only logs and status.json
+
+inputs:
+  - name: fire_name
+    label: Fire name
+    doc: Filesystem-safe fire name (spaces replaced by underscores), used in the output path
+    type: string
+  - name: start_date
+    label: Start date
+    doc: First day of the VIIRS search window, YYYY-MM-DD
+    type: string
+  - name: end_date
+    label: End date
+    doc: Last day of the VIIRS search window, YYYY-MM-DD
+    type: string
+  - name: bbox
+    label: Bounding box
+    doc: Fire bounding box as 'minx,miny,maxx,maxy' in EPSG:4326
+    type: string
+  - name: output_dir
+    label: Output directory
+    doc: Base S3 URI for outputs
+    type: string
+    default: s3://maap-ops-workspace/shared/gsfc_landslides/L1_VIIRS_Swath_Outputs
+  - name: sensors
+    label: Sensors
+    doc: 'JSON list of VIIRS sensors: "SNPP", "NOAA20", "NOAA21"'
+    type: string
+    default: '["SNPP", "NOAA20", "NOAA21"]'
+  - name: overwrite
+    label: Overwrite
+    doc: Overwrite existing Step 1 files, true or false
+    type: string
+    default: "false"
+  - name: n_timesteps
+    label: Max timesteps
+    doc: Maximum number of timesteps to process; -1 processes all
+    type: string
+    default: "-1"
+  - name: make_plots
+    label: Make plots
+    doc: Save overview plots for each swath, true or false
+    type: string
+    default: "false"
+  - name: no_spatial_test
+    label: Skip spatial test
+    doc: Skip spatial alignment verification, true or false
+    type: string
+    default: "false"
+
+outputs:
+  - name: out
+    type: Directory
