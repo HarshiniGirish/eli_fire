@@ -39,9 +39,11 @@ def gather_filepaths(bbox, start, end, sensors):
     
     '''
 
-    # start with earthdata login
-    earthaccess.login(strategy='netrc')
-    assert earthaccess.__auth__.authenticated, "Earthdata login failed! Check your .netrc file."
+    # start with earthdata login; DPS jobs get EARTHDATA_TOKEN from MAAP Secrets (see run.sh)
+    strategy = 'environment' if os.getenv('EARTHDATA_TOKEN') else 'netrc'
+    earthaccess.login(strategy=strategy)
+    assert earthaccess.__auth__.authenticated, \
+        "Earthdata login failed! Set the EARTHDATA_TOKEN MAAP secret (DPS) or check your .netrc file."
 
     all_products = {'SNPP': ['VNP03IMG','VNP02IMG','VNP14IMG'], # order: L1 geolocation, L1 science, l2 fire mask
                 'NOAA20': ['VJ103IMG','VJ102IMG','VJ114IMG'],

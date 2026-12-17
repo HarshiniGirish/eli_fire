@@ -12,6 +12,17 @@ Both use the `viirs_cubed` conda env from `environment.yml` and write NetCDFs to
 
 ## One job per fire
 
+### 0. Save your Earthdata token as a MAAP secret (once)
+
+Jobs don't see your workspace `~/.netrc`, so `run.sh` reads an Earthdata token from
+MAAP Secrets and passes it to the job as `EARTHDATA_TOKEN`. Generate a token at
+https://urs.earthdata.nasa.gov (Generate Token), then in a workspace notebook:
+
+```python
+from maap.maap import MAAP
+MAAP().secrets.add_secret("EARTHDATA_TOKEN", "<your-earthdata-token>")
+```
+
 ### 1. Register the algorithm (once)
 
 In MAAP Hub, open **Register Algorithm** and fill it in from `algorithm_config_single_fire.yml`:
