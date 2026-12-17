@@ -12,8 +12,8 @@ author: eorland
 contributor: eorland
 license: TBD
 release_notes: Per-fire job; submit one job per fire with MAAP_DPS/submit_fire_jobs.py.
-run_command: eli_fire/MAAP_DPS/run_single_fire.sh
-build_command: eli_fire/MAAP_DPS/build-env.sh
+run_command: eli_fire/run.sh
+build_command: eli_fire/build.sh
 ram_min: 32 # GB in the MAAP Hub registration form
 cores_min: 4
 outdir_max: 1 # GB; NetCDFs go straight to output_dir, the job keeps only logs and status.json

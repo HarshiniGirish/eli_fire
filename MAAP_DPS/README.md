@@ -5,9 +5,9 @@ Two ways to run VIIRS swath preprocessing (Step 1) on MAAP:
 | Files | What it does |
 | --- | --- |
 | `run_viirs_batch.sh`, `run_batch_preprocessing.py`, `algorithm_config.yml` | One job that loops over every fire in the perimeters parquet. |
-| `run_single_fire.sh`, `run_single_fire.py`, `algorithm_config_single_fire.yml`, `submit_fire_jobs.py` | One job **per fire**, submitted and tracked from a MAAP Hub workspace. |
+| `../run.sh`, `../build.sh`, `run_single_fire.py`, `algorithm_config_single_fire.yml`, `submit_fire_jobs.py` | One job **per fire**, submitted and tracked from a MAAP Hub workspace. |
 
-Both use `build-env.sh` / `environment.yml` and write NetCDFs to
+Both use the `viirs_cubed` conda env from `environment.yml` and write NetCDFs to
 `{output_dir}/{fire_name}_Gridded_VIIRS/Data/Step1_Compiled_Swaths/`.
 
 ## One job per fire
@@ -21,8 +21,8 @@ In MAAP Hub, open **Register Algorithm** and fill it in from `algorithm_config_s
 | Algorithm name | `viirs_single_fire` |
 | Version | `main` |
 | Repository URL | `https://github.com/HarshiniGirish/eli_fire.git` |
-| Run command | `eli_fire/MAAP_DPS/run_single_fire.sh` |
-| Build command | `eli_fire/MAAP_DPS/build-env.sh` |
+| Run command | `eli_fire/run.sh` |
+| Build command | `eli_fire/build.sh` |
 | Base container | `maap_base` |
 | RAM / cores | 32 GB / 4 |
 | Inputs (all `string`) | `fire_name`, `start_date`, `end_date`, `bbox` (required); `output_dir`, `sensors`, `overwrite`, `n_timesteps`, `make_plots`, `no_spatial_test` (optional, defaults in the config) |
@@ -66,7 +66,7 @@ Each job also keeps its processing log and a `status.json` in its MAAP output fo
 
 ## Running a different step per fire
 
-`run_single_fire.sh` forwards the job inputs to `run_single_fire.py`. To apply a
+`run.sh` (repo root) forwards the job inputs to `run_single_fire.py`. To apply a
 different function per fire, point the shell script at another script (for example
 one that calls `workflows.process_single_fire`). If the inputs stay the same, push
 the change and re-register the same version; if you add or rename inputs, update
